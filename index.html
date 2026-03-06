@@ -1,0 +1,256 @@
+<!-- <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استمارة مسابقة قصر الحيرات - الطبعة الثالثة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة ضغط الصور -->
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+
+    <style>
+        :root { --primary: #1b5e20; --accent: #d4af37; --bg: #f4f7f6; }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--bg); padding: 20px; direction: rtl; }
+        .container { max-width: 800px; background: #fff; margin: 0 auto; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 8px solid var(--primary); }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 15px; }
+        .header h1 { color: var(--primary); font-size: 24px; margin: 0; }
+        .header p { color: var(--accent); font-weight: bold; }
+        
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .full-width { grid-column: span 2; }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 10px; }
+        label { margin-bottom: 5px; font-weight: 600; font-size: 14px; color: #444; }
+        
+        input, select, textarea { padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Cairo'; font-size: 15px; }
+        input:focus, select:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 5px rgba(27,94,32,0.2); }
+        
+        .photo-upload-box { background: #fdfaf0; border: 2px dashed var(--accent); padding: 15px; border-radius: 10px; text-align: center; }
+        .status-msg { font-size: 12px; margin-top: 5px; font-weight: bold; }
+
+        .btn-submit { background: var(--primary); color: white; padding: 16px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 20px; transition: 0.3s; }
+        .btn-submit:disabled { background: #999; cursor: not-allowed; }
+        
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .full-width { grid-column: span 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>استمارة مسابقة "قصر الحيران لأحسن حافظ للقرآن الكريم "</h1>
+        <p> الطبعة الثالثة</p>
+    </div>
+
+    <form id="registrationForm">
+        <div class="form-grid">
+            
+            <div class="form-group full-width">
+                <label>الاسم واللقب (بالعربية فقط) *</label>
+                <input type="text" id="fullName" required placeholder="أدخل الاسم واللقب">
+            </div>
+
+            <div class="form-group">
+                <label>الجنس *</label>
+                <select id="gender" required>
+                    <option value="">-- اختر --</option>
+                    <option value="ذكر">ذكر</option>
+                    <option value="أنثى">أنثى</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>اسم الأب *</label>
+                <input type="text" id="fatherName" required placeholder="اسم الأب الكامل">
+            </div>
+
+            <div class="form-group">
+                <label>تاريخ الميلاد *</label>
+                <input type="date" id="birthDate" required>
+            </div>
+
+            <div class="form-group">
+                <label>مكان الميلاد *</label>
+                <input type="text" id="birthPlace" required placeholder="مكان الازدياد">
+            </div>
+
+            <div class="form-group">
+                <label>رقم الهاتف (10 أرقام فقط) *</label>
+                <input type="tel" id="phone" required placeholder="0XXXXXXXXX" maxlength="10" pattern="[0-9]{10}" title="يجب إدخال 10 أرقام فقط">
+            </div>
+
+            <div class="form-group">
+                <label>اسم الشيخ الذي حفظت عنده *</label>
+                <input type="text" id="sheikhName" required placeholder="اسم الشيخ المربي">
+            </div>
+
+            <div class="form-group">
+                <label>اسم المسجد *</label>
+                <input type="text" id="mosqueName" required placeholder="المسجد التابع له">
+            </div>
+
+            <div class="form-group">
+                <label>اسم المدرسة القرآنية *</label>
+                <input type="text" id="schoolName" required placeholder="اسم المدرسة ">
+            </div>
+
+            <div class="form-group">
+                <label>المستوى الدراسي *</label>
+                <input type="text" id="education" required placeholder="مثلاً: جامعي، ثانوي...">
+            </div>
+
+            <div class="form-group">
+                <label>هل تحسن مبادئ أحكام الترتيل؟ *</label>
+                <select id="tajweed" required>
+                    <option value="">-- اختر --</option>
+                    <option value="نعم">نعم</option>
+                    <option value="لا">لا</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>هل سبق وأن كرمت في مسابقة؟ *</label>
+                <select id="awarded" required>
+                    <option value="">-- اختر --</option>
+                    <option value="نعم">نعم</option>
+                    <option value="لا">لا</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>الصورة الشخصية *</label>
+                <div class="photo-upload-box">
+                    <input type="file" id="imageInput" accept="image/*" required>
+                    <div id="compressionStatus" class="status-msg"></div>
+                    <input type="hidden" id="compressedBase64">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">تأكيد التسجيل</button>
+    </form>
+</div>
+
+<!-- Firebase & Script Logic -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    // إعدادات Firebase الخاصة بك
+    const firebaseConfig = {
+        apiKey: "AIzaSyApzb30b4v3GU4oAthit_Pe8MvgM1mcXYM",
+        authDomain: "faresquraane.firebaseapp.com",
+        projectId: "faresquraane",
+        storageBucket: "faresquraane.firebasestorage.app",
+        messagingSenderId: "491187180866",
+        appId: "1:491187180866:web:3497914a283d2383bc24db"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const fullNameInput = document.getElementById('fullName');
+    const phoneInput = document.getElementById('phone');
+    const imageInput = document.getElementById('imageInput');
+    const base64Input = document.getElementById('compressedBase64');
+    const compressionStatus = document.getElementById('compressionStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // منع الحروف غير العربية في حقل الاسم
+    fullNameInput.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/[^\u0600-\u06FF\s]/g, '');
+    });
+
+    // منع الحروف في حقل الهاتف وتحديد 10 أرقام
+    phoneInput.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/[^0-9]/g, '').substring(0, 10);
+    });
+
+    // معالجة ضغط الصورة تلقائياً
+    imageInput.addEventListener('change', async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        submitBtn.disabled = true;
+        compressionStatus.innerText = "جاري تحسين الصورة...";
+        compressionStatus.style.color = "orange";
+        
+        try {
+            const options = { maxSizeMB: 0.1, maxWidthOrHeight: 800, useWebWorker: true };
+            const compressedFile = await imageCompression(file, options);
+            const reader = new FileReader();
+            reader.readAsDataURL(compressedFile);
+            reader.onloadend = () => {
+                base64Input.value = reader.result;
+                compressionStatus.innerText = "الصورة جاهزة للرفع ✅";
+                compressionStatus.style.color = "green";
+                submitBtn.disabled = false;
+            };
+        } catch (e) {
+            compressionStatus.innerText = "خطأ في معالجة الصورة";
+            submitBtn.disabled = false;
+        }
+    });
+
+    // إرسال البيانات
+    document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // التأكد من رقم الهاتف
+        if (phoneInput.value.length !== 10) {
+            alert("عذراً، يجب أن يتكون رقم الهاتف من 10 أرقام.");
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerText = "جاري إرسال البيانات... يرجى الانتظار";
+
+        const imgbbKey = 'a8ece110da90f9d7e970a06e2a4ce0a1';
+        const base64Data = base64Input.value.split(',')[1];
+
+        try {
+            // 1. رفع الصورة لـ ImgBB
+            const imgFormData = new FormData();
+            imgFormData.append('image', base64Data);
+            const imgResponse = await fetch(`https://api.imgbb.com/1/upload?key=${imgbbKey}`, {
+                method: 'POST',
+                body: imgFormData
+            });
+            const imgResult = await imgResponse.json();
+            const finalImageUrl = imgResult.data.url;
+
+            // 2. حفظ في Firebase
+            await addDoc(collection(db, "participants"), {
+                fullName: fullNameInput.value,
+                gender: document.getElementById('gender').value,
+                fatherName: document.getElementById('fatherName').value,
+                birthDate: document.getElementById('birthDate').value,
+                birthPlace: document.getElementById('birthPlace').value,
+                phone: phoneInput.value,
+                sheikhName: document.getElementById('sheikhName').value,
+                mosqueName: document.getElementById('mosqueName').value,
+                schoolName: document.getElementById('schoolName').value,
+                education: document.getElementById('education').value,
+                tajweed: document.getElementById('tajweed').value,
+                awarded: document.getElementById('awarded').value,
+                imageUrl: finalImageUrl,
+                timestamp: new Date()
+            });
+
+            // 3. رسالة النجاح والتهنئة المطلوبة
+            alert("شكرا لكم تم تسجيلكم في مسابقة قصر الحيران لحفظ القرآن الكريم الطبعة الثالثة\n\nسوف يتم تواصل معكم من طرف الإدارة");
+            
+            document.getElementById('registrationForm').reset();
+            compressionStatus.innerText = "";
+            
+        } catch (error) {
+            console.error(error);
+            alert("حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = "تأكيد التسجيل";
+        }
+    });
+</script>
+
+</body>
+</html> -->
